@@ -199,15 +199,7 @@ function prepareApplication() {
       <div className="page-heading">
 
         <div>
-          <p className="eyebrow">
-            THE CAREER EDIT — 03
-          </p>
-
-          <h1>Read between the lines.</h1>
-
-          <p className="subtitle">
-            Less reading. More applying.
-          </p>
+          <h1>Job analyzer</h1>
         </div>
 
         {(analysis || description) && (
@@ -220,30 +212,6 @@ function prepareApplication() {
             Start over
           </button>
         )}
-
-      </div>
-
-      {/* INTRODUCTION */}
-
-      <div className="analyzer-intro">
-
-        <div className="analyzer-intro-icon">
-          <ScanText size={30} />
-        </div>
-
-        <div>
-          <span className="feature-label">
-            YOUR AI-POWERED ASSISTANT
-          </span>
-
-          <h2>Meet your reading assistant.</h2>
-
-          <p>
-            Turn lengthy job descriptions into clear,
-            organized opportunities. Find the important
-            details before deciding to apply.
-          </p>
-        </div>
 
       </div>
 
@@ -360,7 +328,7 @@ function prepareApplication() {
         <div className="analysis-results">
 
           <div className="section-heading">
-            <h2>Here's what we found.</h2>
+            <h2>Analysis results</h2>
 
             <span className="analysis-complete">
               <CheckCircle2 size={15} />
@@ -373,10 +341,6 @@ function prepareApplication() {
             {/* MAIN OPPORTUNITY DETAILS */}
 
             <section className="analysis-main-panel">
-
-              <span className="feature-label">
-                THE OPPORTUNITY
-              </span>
 
               <p className="analysis-company">
                 {analysis.company || 'Company not specified'}
@@ -457,11 +421,7 @@ function prepareApplication() {
 
               <ShieldAlert size={27} />
 
-              <span className="feature-label">
-                BEFORE YOU APPLY
-              </span>
-
-              <h2>Work authorization.</h2>
+              <h2>Work authorization</h2>
 
               <span className="authorization-label">
                 {analysis.eligibility}
@@ -528,14 +488,14 @@ function prepareApplication() {
             <div>
               <h2>
                 {saved
-                  ? 'One step closer.'
-                  : 'Worth keeping?'}
+                  ? 'Application saved'
+                  : 'Save application'}
               </h2>
 
               <p>
                 {saved
-                  ? 'Your opportunity is now in Applications.'
-                  : 'Review the extracted information and add this opportunity to your list.'}
+                  ? 'This application is in your Applications list.'
+                  : 'Review the extracted details before adding this application.'}
               </p>
             </div>
 

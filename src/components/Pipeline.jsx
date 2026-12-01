@@ -354,15 +354,7 @@ export default function Pipeline({
 
       <div className="page-heading">
         <div>
-          <p className="eyebrow">
-            THE CAREER EDIT — 03
-          </p>
-
-          <h1>Make your moves.</h1>
-
-          <p className="subtitle">
-            From first application to final offer.
-          </p>
+          <h1>Application pipeline</h1>
         </div>
       </div>
 

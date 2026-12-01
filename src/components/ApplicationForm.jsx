@@ -89,17 +89,11 @@ export default function ApplicationForm({
       >
         <div className="modal-header">
           <div>
-            <p className="eyebrow">YOUR NEXT MOVE</p>
-
             <h2 id="application-form-title">
               {application?.id
-                ? 'Edit application.'
-                : 'A new opportunity.'}
+                ? 'Edit application'
+                : 'Add application'}
             </h2>
-
-            <p className="subtitle">
-              Every great chapter starts somewhere.
-            </p>
           </div>
 
           <button
@@ -117,9 +111,7 @@ export default function ApplicationForm({
           className="application-form"
           onSubmit={handleSubmit}
         >
-          <div className="form-section-title">
-            01 — The opportunity
-          </div>
+          <div className="form-section-title">Application details</div>
 
           <div className="form-grid">
             <label>
@@ -204,9 +196,7 @@ export default function ApplicationForm({
             </label>
           </div>
 
-          <div className="form-section-title">
-            02 — Your progress
-          </div>
+          <div className="form-section-title">Status and dates</div>
 
           <div className="form-grid">
             <label>
@@ -260,9 +250,7 @@ export default function ApplicationForm({
             </label>
           </div>
 
-          <div className="form-section-title">
-            03 — The details
-          </div>
+          <div className="form-section-title">Additional details</div>
 
           <div className="form-grid">
             <label className="full-width">

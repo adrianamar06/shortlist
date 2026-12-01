@@ -525,15 +525,7 @@ export default function Applications({
       <div className="page-heading">
 
         <div>
-          <p className="eyebrow">
-            THE CAREER EDIT — 02
-          </p>
-
-          <h1>Your applications.</h1>
-
-          <p className="subtitle">
-            Every opportunity, all in one place.
-          </p>
+          <h1>Applications</h1>
         </div>
 
         <button
@@ -860,7 +852,7 @@ export default function Applications({
           <h2>
             {applications.length
               ? 'No matches found.'
-              : 'Your next chapter awaits.'}
+              : 'No applications yet.'}
           </h2>
 
           <p>

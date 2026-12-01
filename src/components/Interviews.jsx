@@ -177,12 +177,10 @@ function InterviewForm({
 
         <div className="modal-header">
           <div>
-            <p className="eyebrow">THE NEXT STEP</p>
-
             <h2 id="interview-form-title">
               {interview
-                ? 'Edit interview.'
-                : 'Schedule an interview.'}
+                ? 'Edit interview'
+                : 'Schedule interview'}
             </h2>
           </div>
 
@@ -201,9 +199,7 @@ function InterviewForm({
 
           {/* INTERVIEW DETAILS */}
 
-          <h3 className="form-section-title">
-            01 — Interview details
-          </h3>
+          <h3 className="form-section-title">Interview details</h3>
 
           <div className="form-grid">
 
@@ -288,9 +284,7 @@ function InterviewForm({
 
           {/* PREPARATION NOTES */}
 
-          <h3 className="form-section-title">
-            02 — Before the interview
-          </h3>
+          <h3 className="form-section-title">Preparation</h3>
 
           <div className="form-grid">
 
@@ -310,9 +304,7 @@ function InterviewForm({
 
           {/* POST-INTERVIEW NOTES */}
 
-          <h3 className="form-section-title">
-            03 — After the interview
-          </h3>
+          <h3 className="form-section-title">Reflection and next steps</h3>
 
           <div className="form-grid">
 
@@ -850,15 +842,7 @@ function Interviews({ applications = [] }) {
       <section className="page-heading">
 
         <div>
-          <p className="eyebrow">
-            THE CAREER EDIT — INTERVIEWS
-          </p>
-
-          <h1>Make an impression.</h1>
-
-          <p className="subtitle">
-            Prepare, show up and reflect.
-          </p>
+          <h1>Interviews</h1>
         </div>
 
         <button
@@ -928,7 +912,7 @@ function Interviews({ applications = [] }) {
           <section className="interview-section">
 
             <div className="section-heading">
-              <h2>Coming up.</h2>
+              <h2>Upcoming interviews</h2>
 
               <span>
                 {upcoming.length} upcoming
@@ -941,13 +925,8 @@ function Interviews({ applications = [] }) {
               </div>
             ) : (
               <div className="interview-empty">
-                <CalendarDays size={26} />
-
                 <h3>No upcoming interviews.</h3>
 
-                <p>
-                  Your next conversation starts here.
-                </p>
               </div>
             )}
 
@@ -958,7 +937,7 @@ function Interviews({ applications = [] }) {
           <section className="interview-section">
 
             <div className="section-heading">
-              <h2>Interview history.</h2>
+              <h2>Past interviews</h2>
 
               <span>
                 {past.length} interviews
@@ -971,13 +950,8 @@ function Interviews({ applications = [] }) {
               </div>
             ) : (
               <div className="interview-empty">
-                <NotebookPen size={26} />
-
                 <h3>No interview history yet.</h3>
 
-                <p>
-                  Keep track of what you learn along the way.
-                </p>
               </div>
             )}
 

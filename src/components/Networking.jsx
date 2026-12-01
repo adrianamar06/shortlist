@@ -152,14 +152,10 @@ function ContactForm({
         <div className="modal-header">
 
           <div>
-            <p className="eyebrow">
-              MAKE A CONNECTION
-            </p>
-
             <h2 id="contact-form-title">
               {contact
-                ? 'Edit contact.'
-                : 'Add a contact.'}
+                ? 'Edit contact'
+                : 'Add contact'}
             </h2>
           </div>
 
@@ -179,9 +175,7 @@ function ContactForm({
 
           {/* CONTACT INFORMATION */}
 
-          <h3 className="form-section-title">
-            01 — Contact information
-          </h3>
+          <h3 className="form-section-title">Contact information</h3>
 
           <div className="form-grid">
 
@@ -257,9 +251,7 @@ function ContactForm({
 
           {/* FOLLOW-UP INFORMATION */}
 
-          <h3 className="form-section-title">
-            02 — Stay connected
-          </h3>
+          <h3 className="form-section-title">Follow-up</h3>
 
           <div className="form-grid">
 
@@ -289,9 +281,7 @@ function ContactForm({
 
           {/* CONVERSATION NOTES */}
 
-          <h3 className="form-section-title">
-            03 — Remember the conversation
-          </h3>
+          <h3 className="form-section-title">Conversation notes</h3>
 
           <div className="form-grid">
 
@@ -929,15 +919,7 @@ function Networking({ applications = [] }) {
       <section className="page-heading">
 
         <div>
-          <p className="eyebrow">
-            THE CAREER EDIT — NETWORKING
-          </p>
-
-          <h1>It's who you meet.</h1>
-
-          <p className="subtitle">
-            Build connections beyond the application.
-          </p>
+          <h1>Networking</h1>
         </div>
 
         <button
@@ -1088,7 +1070,7 @@ function Networking({ applications = [] }) {
 
         <div className="section-heading">
 
-          <h2>Your connections.</h2>
+          <h2>Contacts</h2>
 
           <span>
             {sortedContacts.length}
@@ -1118,18 +1100,16 @@ function Networking({ applications = [] }) {
 
           <div className="networking-empty">
 
-            <Users size={28} />
-
             <h3>
               {contacts.length
                 ? 'No matching contacts.'
-                : 'Your network starts here.'}
+                : 'No contacts yet.'}
             </h3>
 
             <p>
               {contacts.length
                 ? 'Try a different search or filter.'
-                : 'Add recruiters, professionals and people you meet along the way.'}
+                : 'Add recruiters and other professional contacts to keep their details and follow-ups in one place.'}
             </p>
 
             {contacts.length > 0 ? (

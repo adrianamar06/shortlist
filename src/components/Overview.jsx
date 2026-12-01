@@ -12,15 +12,7 @@ import {
   ResponsiveContainer
 } from 'recharts'
 
-import {
-  BriefcaseBusiness,
-  Send,
-  MessageCircle,
-  Trophy,
-  TrendingUp,
-  ShieldCheck,
-  Code2
-} from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 const statusColors = {
   Saved: '#c8b8f4',
@@ -32,14 +24,17 @@ const statusColors = {
   Withdrawn: '#d5d0c9'
 }
 
-function Analytics({ applications = [] }) {
+function Overview({
+  applications = [],
+  onNavigate
+}) {
 
   // SUMMARY STATISTICS
 
   const total = applications.length
 
-  const active = applications.filter(app =>
-    ['Applied', 'Assessment', 'Interview'].includes(app.status)
+  const submitted = applications.filter(app =>
+    ['Applied', 'Assessment'].includes(app.status)
   ).length
 
   const interviews = applications.filter(
@@ -52,32 +47,24 @@ function Analytics({ applications = [] }) {
 
   const stats = [
     {
-      label: 'Total opportunities',
+      label: 'Total applications',
       value: total,
       color: 'lilac',
-      icon: BriefcaseBusiness,
-      description: 'Tracked opportunities'
     },
     {
-      label: 'In progress',
-      value: active,
+      label: 'Submitted',
+      value: submitted,
       color: 'butter',
-      icon: Send,
-      description: 'Active applications'
     },
     {
-      label: 'Interview stage',
+      label: 'Interviews',
       value: interviews,
       color: 'papaya',
-      icon: MessageCircle,
-      description: 'Getting closer'
     },
     {
       label: 'Offers',
       value: offers,
       color: 'pistachio',
-      icon: Trophy,
-      description: 'Worth celebrating'
     }
   ]
 
@@ -196,81 +183,144 @@ function Analytics({ applications = [] }) {
     })
   )
 
-  const unknownAuthorization = authorizationData
-    .filter(item =>
-      ['Unknown', 'Needs confirmation'].includes(item.name)
-    )
-    .reduce((sum, item) => sum + item.value, 0)
+  const now = new Date()
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0')
+  ].join('-')
 
-  // CHART STYLING
+  const deadlines = applications
+    .filter(app =>
+      app.deadline &&
+      app.deadline >= today &&
+      app.status === 'Saved'
+    )
+    .sort((a, b) => a.deadline.localeCompare(b.deadline))
+
+  const recentApplications = applications.slice(0, 5)
 
   const tooltipStyle = {
     backgroundColor: '#fff9f0',
-    border: '1px solid #262321',
-    borderRadius: '6px',
+    border: '1px solid #ded8ce',
+    borderRadius: '4px',
     fontSize: '12px'
   }
 
-  return (
-    <div className="analytics-page">
+  function formatDate(date) {
+    return new Date(date + 'T00:00:00')
+      .toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric'
+      })
+  }
 
-      {/* PAGE HEADER */}
+  return (
+    <div className="overview-page">
 
       <section className="page-heading">
         <div>
-          <p className="eyebrow">
-            THE CAREER EDIT — ANALYTICS
-          </p>
-
-          <h1>Progress looks good on you.</h1>
-
-          <p className="subtitle">
-            Your career journey, in numbers.
-          </p>
+          <h1>Overview</h1>
         </div>
-      </section>
 
-      {/* SUMMARY CARDS */}
+        <button
+          className="primary-button"
+          onClick={() => onNavigate?.('Applications')}
+        >
+          <Plus size={17} />
+          Add application
+        </button>
+      </section>
 
       <section className="stats-section">
-
-        <div className="stats-grid">
-          {stats.map(stat => {
-            const Icon = stat.icon
-
-            return (
-              <div
-                key={stat.label}
-                className={`stat-card ${stat.color}`}
-              >
-                <div className="stat-top">
-                  <span>{stat.label}</span>
-                  <Icon size={18} />
-                </div>
-
-                <h2>{stat.value}</h2>
-                <p>{stat.description}</p>
-              </div>
-            )
-          })}
+        <div className="section-heading">
+          <h2>Application summary</h2>
         </div>
 
+        <div className="stats-grid">
+          {stats.map(stat => (
+            <div
+              key={stat.label}
+              className={`stat-card ${stat.color}`}
+            >
+              <div className="stat-top">
+                <span>{stat.label}</span>
+              </div>
+
+              <h2>{stat.value}</h2>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <div className="analytics-grid">
+      <div className="overview-priority-grid">
+        <section className="panel overview-priority-panel">
+          <div className="section-heading">
+            <h2>Upcoming deadlines</h2>
+            <button
+              className="text-button"
+              onClick={() => onNavigate?.('Applications')}
+            >
+              View applications
+            </button>
+          </div>
+
+          {deadlines.length ? (
+            deadlines.slice(0, 4).map(app => (
+              <div className="deadline-row" key={app.id}>
+                <time className="date-box" dateTime={app.deadline}>
+                  {formatDate(app.deadline)}
+                </time>
+                <div>
+                  <h3>{app.company}</h3>
+                  <p>{app.position}</p>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p className="overview-empty">No upcoming deadlines.</p>
+          )}
+        </section>
+
+        <section className="panel overview-priority-panel">
+          <div className="section-heading">
+            <h2>Recent applications</h2>
+            <button
+              className="text-button"
+              onClick={() => onNavigate?.('Applications')}
+            >
+              View all
+            </button>
+          </div>
+
+          {recentApplications.length ? (
+            recentApplications.map(app => (
+              <div className="application-row" key={app.id}>
+                <div className="application-info">
+                  <h3>{app.company}</h3>
+                  <p>{app.position}</p>
+                </div>
+                <span
+                  className={`status-badge status-${app.status.toLowerCase()}`}
+                >
+                  {app.status}
+                </span>
+              </div>
+            ))
+          ) : (
+            <p className="overview-empty">No applications yet.</p>
+          )}
+        </section>
+      </div>
+
+      <div className="overview-grid">
 
         {/* STATUS DISTRIBUTION */}
 
         <section className="panel analytics-panel">
 
           <div className="analytics-panel-heading">
-            <div>
-              <p className="eyebrow">01 — THE BREAKDOWN</p>
-              <h2>Where you stand.</h2>
-              <p>Current application stages.</p>
-            </div>
-
-            <BriefcaseBusiness size={20} />
+            <h2>Application status</h2>
           </div>
 
           {total > 0 ? (
@@ -289,8 +339,8 @@ function Analytics({ applications = [] }) {
                       innerRadius={53}
                       outerRadius={82}
                       paddingAngle={3}
-                      stroke="#262321"
-                      strokeWidth={1}
+                      stroke="var(--cream)"
+                      strokeWidth={2}
                     >
                       {statusData.map(item => (
                         <Cell
@@ -304,11 +354,6 @@ function Analytics({ applications = [] }) {
 
                   </PieChart>
                 </ResponsiveContainer>
-
-                <div className="donut-center">
-                  <strong>{total}</strong>
-                  <span>Opportunities</span>
-                </div>
 
               </div>
 
@@ -347,13 +392,7 @@ function Analytics({ applications = [] }) {
         <section className="panel analytics-panel">
 
           <div className="analytics-panel-heading">
-            <div>
-              <p className="eyebrow">02 — THE MOMENTUM</p>
-              <h2>Consistency is key.</h2>
-              <p>Applications submitted in the last six months.</p>
-            </div>
-
-            <TrendingUp size={20} />
+            <h2>Applications by month</h2>
           </div>
 
           {hasMonthlyData ? (
@@ -366,7 +405,7 @@ function Analytics({ applications = [] }) {
                   <CartesianGrid
                     strokeDasharray="3 3"
                     vertical={false}
-                    stroke="#ded8ce"
+                    stroke="#e9e3da"
                   />
 
                   <XAxis
@@ -393,9 +432,7 @@ function Analytics({ applications = [] }) {
                     dataKey="applications"
                     name="Applications"
                     fill="#c8b8f4"
-                    stroke="#262321"
-                    strokeWidth={1}
-                    radius={[4, 4, 0, 0]}
+                    radius={[3, 3, 0, 0]}
                     maxBarSize={36}
                   />
 
@@ -410,11 +447,6 @@ function Analytics({ applications = [] }) {
             </div>
           )}
 
-          <div className="analytics-note butter">
-            <TrendingUp size={16} />
-            <p>Small steps add up. Keep showing up.</p>
-          </div>
-
         </section>
 
         {/* SKILLS BREAKDOWN */}
@@ -422,13 +454,7 @@ function Analytics({ applications = [] }) {
         <section className="panel analytics-panel">
 
           <div className="analytics-panel-heading">
-            <div>
-              <p className="eyebrow">03 — THE SKILL SET</p>
-              <h2>Skills in demand.</h2>
-              <p>Top six skills across your opportunities.</p>
-            </div>
-
-            <Code2 size={20} />
+            <h2>Common skills</h2>
           </div>
 
           {skillData.length > 0 ? (
@@ -473,19 +499,6 @@ function Analytics({ applications = [] }) {
             </div>
           )}
 
-          {skillData.length > 0 && (
-            <div className="analytics-note pistachio">
-
-              <Code2 size={16} />
-
-              <p>
-                <strong>{skillData[0].name}</strong> is your
-                most frequently recorded skill.
-              </p>
-
-            </div>
-          )}
-
         </section>
 
         {/* WORK AUTHORIZATION */}
@@ -493,13 +506,7 @@ function Analytics({ applications = [] }) {
         <section className="panel analytics-panel">
 
           <div className="analytics-panel-heading">
-            <div>
-              <p className="eyebrow">04 — THE FINE PRINT</p>
-              <h2>Work authorization.</h2>
-              <p>Recorded employment requirements.</p>
-            </div>
-
-            <ShieldCheck size={20} />
+            <h2>Work authorization</h2>
           </div>
 
           {total > 0 ? (
@@ -545,19 +552,6 @@ function Analytics({ applications = [] }) {
             </div>
           )}
 
-          {unknownAuthorization > 0 && (
-            <div className="analytics-note lilac">
-
-              <ShieldCheck size={16} />
-
-              <p>
-                <strong>{unknownAuthorization}</strong> opportunities
-                need authorization confirmation.
-              </p>
-
-            </div>
-          )}
-
           <p className="analytics-disclaimer">
             Recorded requirements do not determine personal eligibility.
           </p>
@@ -570,4 +564,4 @@ function Analytics({ applications = [] }) {
   )
 }
 
-export default Analytics
+export default Overview

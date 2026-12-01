@@ -4,7 +4,7 @@ import {
   ArrowRight,
   BriefcaseBusiness,
   CalendarDays,
-  ChartNoAxesCombined
+  LayoutDashboard
 } from 'lucide-react'
 
 import { supabase } from '../lib/supabase'
@@ -70,12 +70,6 @@ function Login() {
             <div className="login-preview-back" />
 
             <div className="login-preview-card">
-
-              <div className="login-preview-header">
-                <span>MY WORKSPACE</span>
-                <span className="login-preview-star">✳</span>
-              </div>
-
               <div className="login-preview-row">
 
                 <div className="login-preview-icon lilac">
@@ -84,7 +78,6 @@ function Login() {
 
                 <div>
                   <h3>Applications</h3>
-                  <div className="login-preview-line" />
                 </div>
 
               </div>
@@ -97,7 +90,6 @@ function Login() {
 
                 <div>
                   <h3>Interviews</h3>
-                  <div className="login-preview-line short" />
                 </div>
 
               </div>
@@ -105,12 +97,11 @@ function Login() {
               <div className="login-preview-row">
 
                 <div className="login-preview-icon pistachio">
-                  <ChartNoAxesCombined size={22} />
+                  <LayoutDashboard size={22} />
                 </div>
 
                 <div>
-                  <h3>Analytics</h3>
-                  <div className="login-preview-line" />
+                  <h3>Overview</h3>
                 </div>
 
               </div>
