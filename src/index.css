@@ -1,0 +1,66 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --cream: #fff9f0;
+  --ink: #262321;
+  --papaya: #f47750;
+  --butter: #f7d96c;
+  --lilac: #c8b8f4;
+  --pistachio: #bbd5a3;
+  --white: #ffffff;
+  --muted: #77716a;
+
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--papaya);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  color: inherit;
+}
+
