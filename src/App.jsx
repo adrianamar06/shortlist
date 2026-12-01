@@ -65,8 +65,6 @@ function Dashboard() {
   return (
     <div className="app">
 
-      {/* SIDEBAR */}
-
       <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
 
         <div className="brand">
@@ -114,11 +112,7 @@ function Dashboard() {
 
       </aside>
 
-      {/* MAIN CONTENT */}
-
       <main className="main-content">
-
-        {/* TOPBAR */}
 
         <header className="topbar">
 
@@ -131,8 +125,6 @@ function Dashboard() {
           </button>
 
         </header>
-
-        {/* PAGE CONTENT */}
 
         {loading ? (
 
@@ -185,8 +177,6 @@ function Dashboard() {
     </div>
   )
 }
-
-// AUTHENTICATION
 
 export default function App() {
   const [session, setSession] = useState(null)

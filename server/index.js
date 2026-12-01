@@ -438,9 +438,7 @@ app.post(
     try {
       const model =
         process.env.GEMINI_MODEL ||
-        'gemini-3.1-flash-lite'
-
-      console.log('Analyzing job using:', model)
+        'gemini-3.5-flash-lite'
 
       const response = await ai.models.generateContent({
         model: model,
@@ -484,8 +482,6 @@ app.post(
         result,
         description
       )
-
-      console.log('Job analysis completed successfully.')
 
       /* RETURN ANALYSIS TO FRONTEND */
 
@@ -539,8 +535,12 @@ app.use((error, req, res, next) => {
    START SERVER
 ========================= */
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(
-    `Shortlist backend running at http://localhost:${PORT}`
-  )
-})
+if (!process.env.VERCEL) {
+  app.listen(PORT, '127.0.0.1', () => {
+    console.log(
+      `Shortlist backend running at http://localhost:${PORT}`
+    )
+  })
+}
+
+export default app
