@@ -3196,6 +3196,78 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #77716a;
+}
+
+.login-text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #262321;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.login-text-button:hover {
+  color: #f47750;
+}
+
+.demo-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid #262321;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.demo-button:hover {
+  background: #f7d96c;
+}
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid #262321;
+  border-radius: 6px;
+  background: #fff2bd;
+  font-size: 13px;
+}
+
+.demo-banner button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #262321;
+  border-radius: 4px;
+  background: #262321;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.demo-banner button:hover {
+  background: #f47750;
+  color: #262321;
+}
+
 /* Responsive */
 @media (max-width: 1000px) {
   .shortlist-login-art {
@@ -3249,6 +3321,11 @@ button:disabled {
 
   .shortlist-login-form-section {
     padding: 45px 24px;
+  }
+
+  .demo-banner {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 

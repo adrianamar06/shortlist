@@ -41,7 +41,8 @@ const PAGE_SIZE = 20
 
 export default function Applications({
   applications,
-  setApplications
+  setApplications,
+  readOnly = false
 }) {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
@@ -197,6 +198,8 @@ export default function Applications({
   /* CREATE AND UPDATE APPLICATION */
 
   async function saveApplication(applicationData) {
+    if (readOnly) return
+
     setError('')
     setSuccess('')
 
@@ -241,6 +244,7 @@ export default function Applications({
 
   async function updateStatus(application, newStatus) {
     if (
+      readOnly ||
       application.status === newStatus ||
       updatingRef.current ||
       !statuses.includes(newStatus)
@@ -288,6 +292,8 @@ export default function Applications({
   /* DELETE APPLICATION */
 
   async function deleteApplication(application) {
+    if (readOnly) return
+
     const confirmed = window.confirm(
       `Delete your application for ${application.company}? Associated interviews and contacts will also be deleted.`
     )
@@ -356,6 +362,14 @@ export default function Applications({
   /* EDITABLE STATUS BADGE */
 
   function renderStatus(app) {
+    if (readOnly) {
+      return (
+        <span className={`status-badge status-${app.status.toLowerCase()}`}>
+          {app.status}
+        </span>
+      )
+    }
+
     return (
       <select
         className={`quick-status status-${app.status.toLowerCase()}`}
@@ -385,6 +399,8 @@ export default function Applications({
   /* APPLICATION ACTIONS */
 
   function renderActions(app) {
+    if (readOnly) return null
+
     return (
       <div className="compact-actions">
 
@@ -528,14 +544,16 @@ export default function Applications({
           <h1>Applications</h1>
         </div>
 
-        <button
-          className="primary-button"
-          onClick={openAddForm}
-          disabled={updatingId !== null || deletingId !== null}
-        >
-          <Plus size={18} />
-          Add application
-        </button>
+        {!readOnly && (
+          <button
+            className="primary-button"
+            onClick={openAddForm}
+            disabled={updatingId !== null || deletingId !== null}
+          >
+            <Plus size={18} />
+            Add application
+          </button>
+        )}
 
       </div>
 
@@ -868,7 +886,7 @@ export default function Applications({
             >
               Clear filters
             </button>
-          ) : (
+          ) : !readOnly ? (
             <button
               className="primary-button"
               onClick={openAddForm}
@@ -876,7 +894,7 @@ export default function Applications({
               <Plus size={17} />
               Add application
             </button>
-          )}
+          ) : null}
 
         </div>
       )}

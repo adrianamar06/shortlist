@@ -26,7 +26,8 @@ const statusColors = {
 
 function Overview({
   applications = [],
-  onNavigate
+  onNavigate,
+  readOnly = false
 }) {
 
   // SUMMARY STATISTICS
@@ -223,13 +224,15 @@ function Overview({
           <h1>Overview</h1>
         </div>
 
-        <button
-          className="primary-button"
-          onClick={() => onNavigate?.('Applications')}
-        >
-          <Plus size={17} />
-          Add application
-        </button>
+        {!readOnly && (
+          <button
+            className="primary-button"
+            onClick={() => onNavigate?.('Applications')}
+          >
+            <Plus size={17} />
+            Add application
+          </button>
+        )}
       </section>
 
       <section className="stats-section">
